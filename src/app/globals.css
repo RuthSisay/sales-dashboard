@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  /* Paper */
+  --color-paper: #f6f3ea;
+  --color-paper-dim: #ece7d8;
+
+  /* Ink */
+  --color-ink: #10151c;
+  --color-ink-soft: #3c4552;
+
+  /* Ledger navy panel */
+  --color-panel: #0e1726;
+  --color-panel-line: #263248;
+
+  /* Accents */
+  --color-gold: #d79a3b;
+  --color-teal: #2f6f6b;
+  --color-rust: #bf5b3a;
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-paper-dim: var(--color-paper-dim);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-panel: var(--color-panel);
+  --color-panel-line: var(--color-panel-line);
+  --color-gold: var(--color-gold);
+  --color-teal: var(--color-teal);
+  --color-rust: var(--color-rust);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+/* Torn-receipt divider used as the dashboard's signature motif */
+.tear-divider {
+  height: 10px;
+  background-image: radial-gradient(
+    circle at 6px 0,
+    transparent 6px,
+    var(--color-paper) 6.5px
+  );
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+}
+
+.tear-divider--dark {
+  background-image: radial-gradient(
+    circle at 6px 0,
+    transparent 6px,
+    var(--color-panel) 6.5px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
